@@ -29,8 +29,11 @@ class HashEmbedder:
             vec[h % self.dim] += 1.0 if (h >> 63) else -1.0
         return normalize(vec)
 
-    def embed_documents(self, texts):
-        return [self._embed(t) for t in texts]
+    def embed_documents(self, texts, progress=None):
+        out = [self._embed(t) for t in texts]
+        if progress:
+            progress(len(out), len(texts))
+        return out
 
     def embed_query(self, text):
         return self._embed(text)
