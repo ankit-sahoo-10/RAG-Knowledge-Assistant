@@ -46,7 +46,8 @@ def contains_answer(answer, expected):
 def run_one(pipeline, q):
     answer, report, timings = pipeline.ask(q["question"])
     cited_docs = [answer.sources[c - 1].doc_id for c in answer.citations]
-    row = {"id": q["id"], "question": q["question"], "answer": answer.text, "answerable": answer.answerable,
+    row = {"id": q["id"], "question": q["question"], "answer": answer.text, "raw": answer.raw_text,
+           "answerable": answer.answerable,
            "grounded": report.grounded, "unsupported": [t for _, t in report.unsupported],
            "uncited": report.uncited_sentences, "cited_docs": cited_docs,
            "retrieved_docs": [h.doc_id for h in answer.sources], "ms": timings["total_ms"]}

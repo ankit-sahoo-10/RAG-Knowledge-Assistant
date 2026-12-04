@@ -30,6 +30,7 @@ class Answer:
     answerable: bool
     citations: list = field(default_factory=list)  # source numbers, 1-based
     sources: list = field(default_factory=list)  # the hits shown to the model
+    raw_text: str = ""  # the model's text before the grounding check
 
 
 def build_prompt(question, hits, kb):

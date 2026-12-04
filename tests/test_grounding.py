@@ -20,8 +20,8 @@ def kb():
     return kb
 
 
-def ans(text, answerable=True):
-    return Answer(text, answerable, [], list(HITS))
+def ans(text, answerable=True, citations=()):
+    return Answer(text, answerable, list(citations), list(HITS))
 
 
 def test_split_sentences():
@@ -58,3 +58,24 @@ def test_ungrounded_answer_becomes_refusal(kb):
 def test_refusals_are_left_alone(kb):
     a, report = enforce(ans("The knowledge base does not cover this.", answerable=False), kb)
     assert report.grounded and not a.answerable
+
+
+def test_answer_level_citations_cover_sentences_without_markers(kb):
+    a, report = enforce(ans("ledger-sync listens on port 8080.", citations=[1]), kb)
+    assert report.grounded and a.citations == [1] and a.text.endswith("[1]")
+
+
+def test_fallback_citations_are_still_checked(kb):
+    report = check(ans("ledger-sync listens on port 9090.", citations=[1]), kb)
+    assert not report.grounded and report.unsupported[0][1] == "9090"
+
+
+def test_proper_nouns_must_be_in_the_source(kb):
+    assert check(ans("ledger-sync stores data in Redis [1]."), kb).grounded
+    report = check(ans("ledger-sync stores data in Cassandra [1]."), kb)
+    assert [t for _, t in report.unsupported] == ["Cassandra"]
+
+
+def test_raw_text_is_kept_when_refusing(kb):
+    a, _ = enforce(ans("It runs on port 1234 [1]."), kb)
+    assert a.raw_text == "It runs on port 1234 [1]." and a.text == REFUSAL
