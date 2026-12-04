@@ -25,8 +25,8 @@ FILLER = {"a", "an", "the", "of", "is", "to", "for", "and", "per", "up", "was", 
 
 
 def words(text):
-    return [w.rstrip("s") if len(w) > 3 else w for w in re.findall(r"[a-z0-9#_.-]+", text.lower())
-            if w not in FILLER]
+    tokens = (w.strip(".-") for w in re.findall(r"[a-z0-9#_.-]+", text.lower()))
+    return [w.rstrip("s") if len(w) > 3 else w for w in tokens if w and w not in FILLER]
 
 
 def contains_answer(answer, expected):
@@ -38,7 +38,7 @@ def contains_answer(answer, expected):
     if not want:
         return False
     key = [w for w in want if any(ch.isdigit() for ch in w) or "-" in w or "_" in w or w.startswith("#")]
-    if any(k.strip(".") not in {g.strip(".") for g in got} for k in key):
+    if any(k not in got for k in key):
         return False
     return sum(1 for w in want if w in got) / len(want) >= 0.75
 
