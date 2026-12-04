@@ -9,7 +9,9 @@ import time
 
 from app.config import settings
 from app.documents import chunk_corpus, load_corpus
-from app.embeddings import make_embedder
+import os
+
+from app.embeddings import CachedEmbedder, make_embedder
 from app.knowledge_base import KnowledgeBase
 
 
@@ -29,7 +31,10 @@ def main():
     def progress(done, total):
         print(f"\rembedded {done}/{total}", end="", flush=True)
 
-    KnowledgeBase(args.index).build(chunks, make_embedder(settings), progress=progress)
+    os.makedirs(args.index, exist_ok=True)
+    cache_key = f"{settings.embedder}:{settings.embed_model}:{settings.embed_dim}"
+    embedder = CachedEmbedder(make_embedder(settings), os.path.join(args.index, "embeddings.jsonl"), cache_key)
+    KnowledgeBase(args.index).build(chunks, embedder, progress=progress)
     print(f"\nindex written to {args.index} in {time.time() - start:.1f}s")
 
 

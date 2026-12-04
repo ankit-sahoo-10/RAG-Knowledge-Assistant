@@ -88,3 +88,46 @@ def make_embedder(settings):
     if not settings.gemini_api_key:
         raise RuntimeError("GEMINI_API_KEY is not set (or use EMBEDDER=hash for offline runs)")
     return GeminiEmbedder(settings.gemini_api_key, settings.embed_model, settings.embed_dim)
+
+
+class CachedEmbedder:
+    """Wraps an embedder and keeps document vectors in a JSON-lines file keyed
+    by a hash of the model name and the text, so re-indexing an unchanged
+    corpus costs no API calls."""
+
+    def __init__(self, inner, path, key=""):
+        import json
+        import os
+
+        self.inner, self.path, self.key = inner, path, key
+        self.cache = {}
+        if os.path.exists(path):
+            with open(path) as f:
+                for line in f:
+                    row = json.loads(line)
+                    self.cache[row["k"]] = row["v"]
+
+    def _key(self, text):
+        return hashlib.sha256(f"{self.key}\n{text}".encode()).hexdigest()
+
+    def embed_documents(self, texts, progress=None):
+        import json
+
+        keys = [self._key(t) for t in texts]
+        missing = [i for i, k in enumerate(keys) if k not in self.cache]
+        if missing:
+            def inner_progress(done, total):
+                if progress:
+                    progress(len(texts) - total + done, len(texts))
+
+            vectors = self.inner.embed_documents([texts[i] for i in missing], progress=inner_progress)
+            with open(self.path, "a") as f:
+                for i, vec in zip(missing, vectors):
+                    self.cache[keys[i]] = vec
+                    f.write(json.dumps({"k": keys[i], "v": vec}) + "\n")
+        elif progress:
+            progress(len(texts), len(texts))
+        return [self.cache[k] for k in keys]
+
+    def embed_query(self, text):
+        return self.inner.embed_query(text)

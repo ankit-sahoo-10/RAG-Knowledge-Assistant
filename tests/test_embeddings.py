@@ -55,3 +55,32 @@ def test_gemini_embedder_retries_rate_limits():
     models = FakeModels(fail_times=2)
     assert gemini(models).embed_query("q") == [0.6, 0.8]
     assert len(models.calls) == 3 and models.calls[-1][1] == "RETRIEVAL_QUERY"
+
+
+class CountingEmbedder:
+    def __init__(self):
+        self.seen = []
+
+    def embed_documents(self, texts, progress=None):
+        self.seen.extend(texts)
+        return [[float(len(t))] for t in texts]
+
+
+def test_cache_only_embeds_new_texts(tmp_path):
+    from app.embeddings import CachedEmbedder
+
+    inner = CountingEmbedder()
+    path = tmp_path / "cache.jsonl"
+    assert CachedEmbedder(inner, path, "m").embed_documents(["a", "bb"]) == [[1.0], [2.0]]
+    again = CachedEmbedder(inner, path, "m")  # reloads from disk
+    assert again.embed_documents(["bb", "ccc", "a"]) == [[2.0], [3.0], [1.0]]
+    assert inner.seen == ["a", "bb", "ccc"]
+
+
+def test_cache_key_separates_models(tmp_path):
+    from app.embeddings import CachedEmbedder
+
+    inner = CountingEmbedder()
+    CachedEmbedder(inner, tmp_path / "c.jsonl", "model-a").embed_documents(["x"])
+    CachedEmbedder(inner, tmp_path / "c.jsonl", "model-b").embed_documents(["x"])
+    assert inner.seen == ["x", "x"]
