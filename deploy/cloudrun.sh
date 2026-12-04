@@ -24,7 +24,7 @@ gcloud builds submit --project "$PROJECT_ID" --tag "$IMAGE" --machine-type e2-hi
 gcloud run deploy "$SERVICE" \
   --project "$PROJECT_ID" --region "$REGION" --image "$IMAGE" \
   --cpu 2 --memory 2Gi --concurrency 80 --min-instances 1 --max-instances 5 \
-  --set-env-vars WORKERS=2,GEMINI_MODEL=gemini-3.5-flash-lite \
+  --set-env-vars WORKERS=2,EMBED_THREADS=1,GEMINI_MODEL=gemini-3.5-flash-lite \
   --set-secrets GEMINI_API_KEY=gemini-api-key:latest \
   --allow-unauthenticated
 

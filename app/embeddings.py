@@ -100,11 +100,38 @@ class GeminiEmbedder:
 class LocalEmbedder:
     """all-MiniLM-L6-v2 (384 dims) run locally with onnxruntime."""
 
-    def __init__(self, batch=256):
+    def __init__(self, batch=256, threads=0):
         from chromadb.utils.embedding_functions import ONNXMiniLM_L6_V2
 
         self.model = ONNXMiniLM_L6_V2()
         self.batch = batch
+        if threads:
+            self._limit_threads(threads)
+        # The library pads every input to 256 tokens so it can batch them. Mean
+        # pooling ignores padding, so a single query can skip it: same vector,
+        # far less work. This second instance shares the ONNX session.
+        self.query_model = ONNXMiniLM_L6_V2()
+        self.query_model.__dict__["model"] = self.model.model
+        self.query_model.tokenizer.no_padding()
+
+    def _limit_threads(self, threads):
+        """onnxruntime starts one thread per host core for every inference. In a
+        container with a CPU quota, many concurrent requests then oversubscribe
+        the CPUs badly, so the server caps threads per inference."""
+        import os
+
+        import onnxruntime as ort
+
+        m = self.model
+        m._download_model_if_not_exists()
+        options = ort.SessionOptions()
+        options.log_severity_level = 3
+        options.intra_op_num_threads = threads
+        options.inter_op_num_threads = 1
+        path = os.path.join(m.DOWNLOAD_PATH, m.EXTRACTED_FOLDER_NAME, "model.onnx")
+        # replaces the library's lazily created session (a cached_property)
+        m.__dict__["model"] = ort.InferenceSession(path, sess_options=options,
+                                                   providers=["CPUExecutionProvider"])
 
     def embed_documents(self, texts, progress=None):
         out = []
@@ -115,14 +142,14 @@ class LocalEmbedder:
         return out
 
     def embed_query(self, text):
-        return self.embed_documents([text])[0]
+        return normalize([float(x) for x in self.query_model([text])[0]])
 
 
 def make_embedder(settings):
     if settings.embedder == "hash":
         return HashEmbedder()
     if settings.embedder == "local":
-        return LocalEmbedder()
+        return LocalEmbedder(threads=settings.embed_threads)
     if not settings.gemini_api_key:
         raise RuntimeError("GEMINI_API_KEY is not set (or use EMBEDDER=hash for offline runs)")
     return GeminiEmbedder(settings.gemini_api_key, settings.embed_model, settings.embed_dim)

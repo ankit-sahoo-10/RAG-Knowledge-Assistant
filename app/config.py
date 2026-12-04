@@ -12,6 +12,8 @@ class Settings:
     embedder: str = os.environ.get("EMBEDDER", "local")
     embed_model: str = os.environ.get("EMBED_MODEL", "gemini-embedding-001")
     embed_dim: int = int(os.environ.get("EMBED_DIM", "768"))
+    # threads per local embedding call; 0 lets onnxruntime use every core
+    embed_threads: int = int(os.environ.get("EMBED_THREADS", "0"))
     corpus_dir: str = os.environ.get("CORPUS_DIR", "data/corpus")
     index_dir: str = os.environ.get("INDEX_DIR", "data/index")
     chunk_size: int = int(os.environ.get("CHUNK_SIZE", "120"))  # words
