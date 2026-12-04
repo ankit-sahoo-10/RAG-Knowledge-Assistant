@@ -38,113 +38,113 @@
 {"id": "q038", "type": "runbook", "question": "When can we ship to production for profile-scheduler?", "answer": "Monday 15:00-17:00 UTC", "doc_id": "doc-00284"}
 {"id": "q039", "type": "runbook", "question": "Where should I page someone if search-cache is broken?", "answer": "#oncall-growth", "doc_id": "doc-00416"}
 {"id": "q040", "type": "runbook", "question": "Where should I page someone if checkout-api is broken?", "answer": "#oncall-storage", "doc_id": "doc-00564"}
-{"id": "q041", "type": "incident", "question": "Why did session-router fail on 2026-03-21?", "answer": "a cache stampede after a full cache flush", "doc_id": "doc-00959"}
-{"id": "q042", "type": "incident", "question": "Which service went down in INC-3285?", "answer": "media-collector", "doc_id": "doc-01885"}
-{"id": "q043", "type": "incident", "question": "How long was the INC-3374 outage?", "answer": "260 minutes", "doc_id": "doc-01974"}
-{"id": "q044", "type": "incident", "question": "What caused INC-2062?", "answer": "a memory leak in the JSON serializer after a library upgrade", "doc_id": "doc-00662"}
-{"id": "q045", "type": "incident", "question": "What caused INC-3693?", "answer": "a bad feature flag rollout to 100% of traffic", "doc_id": "doc-02293"}
-{"id": "q046", "type": "incident", "question": "What did customers notice during INC-5131?", "answer": "checkout failures for some EU customers", "doc_id": "doc-03731"}
-{"id": "q047", "type": "incident", "question": "Why did scheduler-proxy fail on 2024-07-01?", "answer": "an upstream provider rate limit that was silently lowered", "doc_id": "doc-01088"}
-{"id": "q048", "type": "incident", "question": "Why did sms-sync fail on 2025-12-25?", "answer": "a cache stampede after a full cache flush", "doc_id": "doc-01156"}
-{"id": "q049", "type": "incident", "question": "How long was the INC-3018 outage?", "answer": "277 minutes", "doc_id": "doc-01618"}
-{"id": "q050", "type": "incident", "question": "How long was the INC-4917 outage?", "answer": "241 minutes", "doc_id": "doc-03517"}
-{"id": "q051", "type": "incident", "question": "What caused INC-2418?", "answer": "a bad feature flag rollout to 100% of traffic", "doc_id": "doc-01018"}
-{"id": "q052", "type": "incident", "question": "What caused INC-2044?", "answer": "a connection pool limit of 20 that was exhausted under peak traffic", "doc_id": "doc-00644"}
-{"id": "q053", "type": "incident", "question": "What did customers notice during INC-2248?", "answer": "failed logins on mobile", "doc_id": "doc-00848"}
-{"id": "q054", "type": "incident", "question": "Which service went down in INC-3919?", "answer": "audit-exporter", "doc_id": "doc-02519"}
-{"id": "q055", "type": "incident", "question": "How long was the INC-5294 outage?", "answer": "46 minutes", "doc_id": "doc-03894"}
-{"id": "q056", "type": "incident", "question": "Why did config-indexer fail on 2026-09-09?", "answer": "a bad feature flag rollout to 100% of traffic", "doc_id": "doc-02609"}
-{"id": "q057", "type": "incident", "question": "Which service went down in INC-2732?", "answer": "metrics-service", "doc_id": "doc-01332"}
-{"id": "q058", "type": "incident", "question": "Which service went down in INC-4813?", "answer": "inventory-store", "doc_id": "doc-03413"}
-{"id": "q059", "type": "incident", "question": "What did customers notice during INC-4307?", "answer": "failed logins on mobile", "doc_id": "doc-02907"}
-{"id": "q060", "type": "incident", "question": "How long was the INC-2776 outage?", "answer": "8 minutes", "doc_id": "doc-01376"}
-{"id": "q061", "type": "incident", "question": "How long was the INC-3846 outage?", "answer": "227 minutes", "doc_id": "doc-02446"}
-{"id": "q062", "type": "incident", "question": "How long was the INC-4099 outage?", "answer": "203 minutes", "doc_id": "doc-02699"}
-{"id": "q063", "type": "incident", "question": "What caused INC-2786?", "answer": "a retry storm from clients without backoff", "doc_id": "doc-01386"}
-{"id": "q064", "type": "incident", "question": "Why did geo-api fail on 2024-08-25?", "answer": "a retry storm from clients without backoff", "doc_id": "doc-03621"}
-{"id": "q065", "type": "incident", "question": "What caused INC-5178?", "answer": "a misconfigured autoscaler minimum of zero replicas", "doc_id": "doc-03778"}
-{"id": "q066", "type": "incident", "question": "How long was the INC-2541 outage?", "answer": "211 minutes", "doc_id": "doc-01141"}
-{"id": "q067", "type": "incident", "question": "Why did pricing-service fail on 2024-11-05?", "answer": "a bad feature flag rollout to 100% of traffic", "doc_id": "doc-02331"}
-{"id": "q068", "type": "incident", "question": "Which service went down in INC-4655?", "answer": "payout-worker", "doc_id": "doc-03255"}
-{"id": "q069", "type": "incident", "question": "Which service went down in INC-3584?", "answer": "ledgerx-worker", "doc_id": "doc-02184"}
-{"id": "q070", "type": "incident", "question": "Why did ledgerx-worker fail on 2024-05-18?", "answer": "a connection pool limit of 20 that was exhausted under peak traffic", "doc_id": "doc-01082"}
-{"id": "q071", "type": "incident", "question": "What did customers notice during INC-3631?", "answer": "errors in the public API", "doc_id": "doc-02231"}
-{"id": "q072", "type": "incident", "question": "What caused INC-3737?", "answer": "a memory leak in the JSON serializer after a library upgrade", "doc_id": "doc-02337"}
-{"id": "q073", "type": "incident", "question": "Why did fraud-gateway fail on 2024-04-10?", "answer": "an expired TLS certificate on the internal load balancer", "doc_id": "doc-01477"}
-{"id": "q074", "type": "incident", "question": "What did customers notice during INC-2001?", "answer": "checkout failures for some EU customers", "doc_id": "doc-00601"}
-{"id": "q075", "type": "incident", "question": "Why did sms-store fail on 2024-12-04?", "answer": "a DNS change that pointed clients at a decommissioned host", "doc_id": "doc-01715"}
-{"id": "q076", "type": "feature", "question": "Can customers on the Free tier use Multi Reports?", "answer": "Free", "doc_id": "doc-04049"}
-{"id": "q077", "type": "feature", "question": "What is the usage cap for Secure Payouts?", "answer": "50 rules per workspace", "doc_id": "doc-04177"}
-{"id": "q078", "type": "feature", "question": "What is the usage cap for Live Forecasts?", "answer": "200 requests per minute", "doc_id": "doc-04073"}
-{"id": "q079", "type": "feature", "question": "When was Scheduled Segments released?", "answer": "Q2 2026", "doc_id": "doc-04058"}
-{"id": "q080", "type": "feature", "question": "Which team built Batch Approvals?", "answer": "Observability", "doc_id": "doc-04139"}
-{"id": "q081", "type": "feature", "question": "Which team built Guided Segments?", "answer": "Identity", "doc_id": "doc-04096"}
-{"id": "q082", "type": "feature", "question": "Which team built Custom Segments?", "answer": "Compliance Engineering", "doc_id": "doc-04107"}
-{"id": "q083", "type": "feature", "question": "Can customers on the Free tier use Auto Webhooks?", "answer": "Free", "doc_id": "doc-04077"}
-{"id": "q084", "type": "feature", "question": "Which feature flag controls Live Workspaces?", "answer": "ff_live_workspaces", "doc_id": "doc-04061"}
-{"id": "q085", "type": "feature", "question": "What is the usage cap for Scheduled Routing?", "answer": "200 API keys per project", "doc_id": "doc-04080"}
-{"id": "q086", "type": "feature", "question": "What is the usage cap for Unified Roles?", "answer": "1000 members per workspace", "doc_id": "doc-04178"}
-{"id": "q087", "type": "feature", "question": "Can customers on the Team tier use Custom Invoices?", "answer": "Team", "doc_id": "doc-04227"}
-{"id": "q088", "type": "feature", "question": "Can customers on the Team tier use Shared Roles?", "answer": "Team", "doc_id": "doc-04020"}
-{"id": "q089", "type": "feature", "question": "Which feature flag controls Scheduled Invoices?", "answer": "ff_scheduled_invoices", "doc_id": "doc-04195"}
-{"id": "q090", "type": "feature", "question": "When was Scheduled Workspaces released?", "answer": "Q3 2026", "doc_id": "doc-04004"}
-{"id": "q091", "type": "feature", "question": "When was Live Roles released?", "answer": "Q3 2023", "doc_id": "doc-04006"}
-{"id": "q092", "type": "feature", "question": "What is the usage cap for Multi Approvals?", "answer": "25 webhooks per account", "doc_id": "doc-04007"}
-{"id": "q093", "type": "feature", "question": "Can customers on the Team tier use Scheduled Payouts?", "answer": "Team", "doc_id": "doc-03989"}
-{"id": "q094", "type": "feature", "question": "Can customers on the Free tier use Unified Forecasts?", "answer": "Free", "doc_id": "doc-04111"}
-{"id": "q095", "type": "feature", "question": "What is the usage cap for Batch Templates?", "answer": "50 members per workspace", "doc_id": "doc-04226"}
-{"id": "q096", "type": "feature", "question": "Which feature flag controls Batch Roles?", "answer": "ff_batch_roles", "doc_id": "doc-04045"}
-{"id": "q097", "type": "feature", "question": "Which feature flag controls Custom Routing?", "answer": "ff_custom_routing", "doc_id": "doc-04041"}
-{"id": "q098", "type": "feature", "question": "Which team built Secure Templates?", "answer": "Search Platform", "doc_id": "doc-04169"}
-{"id": "q099", "type": "feature", "question": "Which team built Scheduled Dashboards?", "answer": "Mobile Platform", "doc_id": "doc-04160"}
-{"id": "q100", "type": "feature", "question": "What is the usage cap for Offline Invoices?", "answer": "1000 API keys per project", "doc_id": "doc-04240"}
-{"id": "q101", "type": "feature", "question": "Can customers on the Team tier use Multi Audit Trail?", "answer": "Team", "doc_id": "doc-04229"}
-{"id": "q102", "type": "feature", "question": "Which feature flag controls Instant Audit Trail?", "answer": "ff_instant_audit_trail", "doc_id": "doc-04087"}
-{"id": "q103", "type": "feature", "question": "What is the usage cap for Live Webhooks?", "answer": "20 rules per workspace", "doc_id": "doc-04190"}
-{"id": "q104", "type": "feature", "question": "When was Smart Roles released?", "answer": "Q3 2025", "doc_id": "doc-04211"}
-{"id": "q105", "type": "feature", "question": "Which feature flag controls Live Dashboards?", "answer": "ff_live_dashboards", "doc_id": "doc-04132"}
-{"id": "q106", "type": "feature", "question": "Which team built Instant Forecasts?", "answer": "Storage", "doc_id": "doc-04105"}
-{"id": "q107", "type": "feature", "question": "Which team built Offline Templates?", "answer": "Data Infrastructure", "doc_id": "doc-04055"}
-{"id": "q108", "type": "feature", "question": "What is the usage cap for Multi Routing?", "answer": "5 requests per minute", "doc_id": "doc-04113"}
-{"id": "q109", "type": "feature", "question": "Which team built Custom Audit Trail?", "answer": "Compliance Engineering", "doc_id": "doc-04024"}
-{"id": "q110", "type": "feature", "question": "Can customers on the Team tier use Smart Reports?", "answer": "Team", "doc_id": "doc-04164"}
-{"id": "q111", "type": "policy", "question": "How many public holidays does the Lisbon office observe?", "answer": "10 paid public holidays per year", "doc_id": "doc-04254"}
-{"id": "q112", "type": "policy", "question": "What can Zurich staff spend on home office gear?", "answer": "a one-time budget of 1000 EUR", "doc_id": "doc-04371"}
-{"id": "q113", "type": "policy", "question": "What training budget do Tokyo employees have?", "answer": "2000 EUR per year for courses and conferences", "doc_id": "doc-04341"}
-{"id": "q114", "type": "policy", "question": "What relocation help is offered for moving to Nairobi?", "answer": "a relocation package of 5000 EUR", "doc_id": "doc-04329"}
-{"id": "q115", "type": "policy", "question": "How much parental leave do people in Berlin get?", "answer": "16 weeks of fully paid leave", "doc_id": "doc-04258"}
-{"id": "q116", "type": "policy", "question": "What daily travel allowance applies to the Lisbon office?", "answer": "a daily allowance of 60 EUR", "doc_id": "doc-04255"}
-{"id": "q117", "type": "policy", "question": "What training budget do Bangalore employees have?", "answer": "1000 EUR per year for courses and conferences", "doc_id": "doc-04269"}
-{"id": "q118", "type": "policy", "question": "What training budget do Zurich employees have?", "answer": "1000 EUR per year for courses and conferences", "doc_id": "doc-04373"}
-{"id": "q119", "type": "policy", "question": "What can Bangalore staff spend on home office gear?", "answer": "a one-time budget of 1200 EUR", "doc_id": "doc-04267"}
-{"id": "q120", "type": "policy", "question": "What can Melbourne staff spend on home office gear?", "answer": "a one-time budget of 1500 EUR", "doc_id": "doc-04331"}
-{"id": "q121", "type": "policy", "question": "How many days a week can someone in Austin work from home?", "answer": "up to 2 remote days per week", "doc_id": "doc-04284"}
-{"id": "q122", "type": "policy", "question": "How many days a week can someone in Bangalore work from home?", "answer": "up to 3 remote days per week", "doc_id": "doc-04268"}
-{"id": "q123", "type": "policy", "question": "What training budget do Seoul employees have?", "answer": "1500 EUR per year for courses and conferences", "doc_id": "doc-04365"}
-{"id": "q124", "type": "policy", "question": "What training budget do Pune employees have?", "answer": "1500 EUR per year for courses and conferences", "doc_id": "doc-04389"}
-{"id": "q125", "type": "policy", "question": "How many sick days can Tokyo employees take without a note?", "answer": "12 paid sick days per year without a doctor's note", "doc_id": "doc-04344"}
-{"id": "q126", "type": "policy", "question": "What training budget do Berlin employees have?", "answer": "1500 EUR per year for courses and conferences", "doc_id": "doc-04261"}
-{"id": "q127", "type": "policy", "question": "What can Austin staff spend on home office gear?", "answer": "a one-time budget of 1000 EUR", "doc_id": "doc-04283"}
-{"id": "q128", "type": "policy", "question": "What relocation help is offered for moving to Melbourne?", "answer": "a relocation package of 7500 EUR", "doc_id": "doc-04337"}
-{"id": "q129", "type": "policy", "question": "How many days a week can someone in Tokyo work from home?", "answer": "up to 2 remote days per week", "doc_id": "doc-04340"}
-{"id": "q130", "type": "policy", "question": "What daily travel allowance applies to the Bangalore office?", "answer": "a daily allowance of 60 EUR", "doc_id": "doc-04271"}
-{"id": "q131", "type": "adr", "question": "What did ADR-0485 decide to use for the secret storage?", "answer": "Redis", "doc_id": "doc-04884"}
-{"id": "q132", "type": "adr", "question": "What did ADR-0080 decide to use for the build system?", "answer": "Terraform", "doc_id": "doc-04479"}
-{"id": "q133", "type": "adr", "question": "What did ADR-0428 decide to use for the build system?", "answer": "Temporal", "doc_id": "doc-04827"}
-{"id": "q134", "type": "adr", "question": "Which alternative was rejected in ADR-0031?", "answer": "Pulumi", "doc_id": "doc-04430"}
-{"id": "q135", "type": "adr", "question": "Why did we go with Terraform in ADR-0512?", "answer": "simpler local development", "doc_id": "doc-04911"}
-{"id": "q136", "type": "adr", "question": "Which alternative was rejected in ADR-0587?", "answer": "Druid", "doc_id": "doc-04986"}
-{"id": "q137", "type": "adr", "question": "Which alternative was rejected in ADR-0015?", "answer": "RabbitMQ", "doc_id": "doc-04414"}
-{"id": "q138", "type": "adr", "question": "Why did we go with Redis in ADR-0392?", "answer": "existing in-house expertise", "doc_id": "doc-04791"}
-{"id": "q139", "type": "adr", "question": "What did ADR-0389 decide to use for the batch pipeline?", "answer": "ClickHouse", "doc_id": "doc-04788"}
-{"id": "q140", "type": "adr", "question": "Which alternative was rejected in ADR-0597?", "answer": "Gradle", "doc_id": "doc-04996"}
-{"id": "q141", "type": "adr", "question": "Why did we go with OpenTelemetry in ADR-0013?", "answer": "lower operational overhead for a small team", "doc_id": "doc-04412"}
-{"id": "q142", "type": "adr", "question": "What did ADR-0074 decide to use for the tracing backend?", "answer": "Bazel", "doc_id": "doc-04473"}
-{"id": "q143", "type": "adr", "question": "Why did we go with Go in ADR-0083?", "answer": "stronger consistency for financial records", "doc_id": "doc-04482"}
-{"id": "q144", "type": "adr", "question": "Why did we go with Temporal in ADR-0093?", "answer": "lower operational overhead for a small team", "doc_id": "doc-04492"}
-{"id": "q145", "type": "adr", "question": "Which alternative was rejected in ADR-0119?", "answer": "Gradle", "doc_id": "doc-04518"}
-{"id": "q146", "type": "adr", "question": "Why did we go with PostgreSQL in ADR-0264?", "answer": "first-class support on GCP", "doc_id": "doc-04663"}
-{"id": "q147", "type": "adr", "question": "What did ADR-0427 decide to use for the workflow engine?", "answer": "Temporal", "doc_id": "doc-04826"}
-{"id": "q148", "type": "adr", "question": "Which alternative was rejected in ADR-0339?", "answer": "Memcached", "doc_id": "doc-04738"}
-{"id": "q149", "type": "adr", "question": "Which alternative was rejected in ADR-0398?", "answer": "NGINX", "doc_id": "doc-04797"}
-{"id": "q150", "type": "adr", "question": "What did ADR-0595 decide to use for the internal RPC?", "answer": "Terraform", "doc_id": "doc-04994"}
+{"id": "q041", "type": "incident", "question": "What caused INC-2457?", "answer": "a schema migration that locked a hot table", "doc_id": "doc-01057"}
+{"id": "q042", "type": "incident", "question": "Which postmortem covers the consent-scheduler outage that caused failed logins on mobile?", "answer": "INC-3823", "doc_id": "doc-02423"}
+{"id": "q043", "type": "incident", "question": "Which service went down in INC-3927?", "answer": "geo-gateway", "doc_id": "doc-02527"}
+{"id": "q044", "type": "incident", "question": "What did customers notice during INC-2073?", "answer": "errors in the public API", "doc_id": "doc-00673"}
+{"id": "q045", "type": "incident", "question": "Which postmortem covers the auth-collector outage that caused duplicate invoice emails?", "answer": "INC-4389", "doc_id": "doc-02989"}
+{"id": "q046", "type": "incident", "question": "What follow-up came out of the webhook-collector incident on 2026-07-19?", "answer": "log rotation is enforced by the base image", "doc_id": "doc-01267"}
+{"id": "q047", "type": "incident", "question": "What follow-up came out of the ledgerx-cache incident on 2024-12-01?", "answer": "migrations now run with lock timeouts", "doc_id": "doc-01374"}
+{"id": "q048", "type": "incident", "question": "What follow-up came out of the config-relay incident on 2025-07-24?", "answer": "NTP drift alerts were added", "doc_id": "doc-02049"}
+{"id": "q049", "type": "incident", "question": "What follow-up came out of the checkout-worker incident on 2025-07-27?", "answer": "flags must ramp through 1%, 10% and 50% first", "doc_id": "doc-01159"}
+{"id": "q050", "type": "incident", "question": "What follow-up came out of the search-sync incident on 2025-11-03?", "answer": "minimum replicas is validated in CI", "doc_id": "doc-00655"}
+{"id": "q051", "type": "incident", "question": "How long was payout-exporter down when the problem was a connection pool limit of 20 that was exhausted under peak traffic?", "answer": "119 minutes", "doc_id": "doc-00909"}
+{"id": "q052", "type": "incident", "question": "Which postmortem covers the scheduler-sync outage that caused duplicate invoice emails?", "answer": "INC-4717", "doc_id": "doc-03317"}
+{"id": "q053", "type": "incident", "question": "Which postmortem covers the consent-relay outage that caused checkout failures for some EU customers?", "answer": "INC-4858", "doc_id": "doc-03458"}
+{"id": "q054", "type": "incident", "question": "What caused INC-3005?", "answer": "a memory leak in the JSON serializer after a library upgrade", "doc_id": "doc-01605"}
+{"id": "q055", "type": "incident", "question": "What caused INC-5317?", "answer": "disk exhaustion from unrotated debug logs", "doc_id": "doc-03917"}
+{"id": "q056", "type": "incident", "question": "Why did pricing-sync fail on 2024-07-07?", "answer": "a memory leak in the JSON serializer after a library upgrade", "doc_id": "doc-01659"}
+{"id": "q057", "type": "incident", "question": "How long was consent-sync down when the problem was a cache stampede after a full cache flush?", "answer": "238 minutes", "doc_id": "doc-03202"}
+{"id": "q058", "type": "incident", "question": "Why did ledgerx-sync fail on 2025-01-09?", "answer": "clock skew between nodes breaking token validation", "doc_id": "doc-03607"}
+{"id": "q059", "type": "incident", "question": "Which postmortem covers the push-gateway outage that caused webhook delivery delays?", "answer": "INC-3072", "doc_id": "doc-01672"}
+{"id": "q060", "type": "incident", "question": "Which postmortem covers the media-worker outage that caused checkout failures for some EU customers?", "answer": "INC-2751", "doc_id": "doc-01351"}
+{"id": "q061", "type": "incident", "question": "Which service went down in INC-4450?", "answer": "fraud-worker", "doc_id": "doc-03050"}
+{"id": "q062", "type": "incident", "question": "What follow-up came out of the settle-exporter incident on 2025-05-09?", "answer": "provider limits are now checked daily", "doc_id": "doc-02851"}
+{"id": "q063", "type": "incident", "question": "How long was export-exporter down when the problem was disk exhaustion from unrotated debug logs?", "answer": "146 minutes", "doc_id": "doc-01259"}
+{"id": "q064", "type": "incident", "question": "Why did pricing-gateway fail on 2026-07-22?", "answer": "a cache stampede after a full cache flush", "doc_id": "doc-02909"}
+{"id": "q065", "type": "incident", "question": "What follow-up came out of the settle-sync incident on 2024-04-07?", "answer": "certificate expiry is now monitored 30 days ahead", "doc_id": "doc-03057"}
+{"id": "q066", "type": "incident", "question": "What follow-up came out of the inventory-cache incident on 2025-08-17?", "answer": "NTP drift alerts were added", "doc_id": "doc-01829"}
+{"id": "q067", "type": "incident", "question": "What caused INC-2001?", "answer": "a connection pool limit of 20 that was exhausted under peak traffic", "doc_id": "doc-00601"}
+{"id": "q068", "type": "incident", "question": "What follow-up came out of the webhook-collector incident on 2024-11-18?", "answer": "the SDK now uses jittered exponential backoff", "doc_id": "doc-02174"}
+{"id": "q069", "type": "incident", "question": "Why did pricing-router fail on 2026-12-01?", "answer": "a schema migration that locked a hot table", "doc_id": "doc-02384"}
+{"id": "q070", "type": "incident", "question": "Which service went down in INC-2095?", "answer": "scheduler-relay", "doc_id": "doc-00695"}
+{"id": "q071", "type": "incident", "question": "Which postmortem covers the catalog-indexer outage that caused missing dashboard data?", "answer": "INC-3215", "doc_id": "doc-01815"}
+{"id": "q072", "type": "incident", "question": "How long was the INC-3056 outage?", "answer": "101 minutes", "doc_id": "doc-01656"}
+{"id": "q073", "type": "incident", "question": "How long was settle-worker down when the problem was a DNS change that pointed clients at a decommissioned host?", "answer": "260 minutes", "doc_id": "doc-02906"}
+{"id": "q074", "type": "incident", "question": "Which postmortem covers the refund-cache outage that caused stuck payouts?", "answer": "INC-2558", "doc_id": "doc-01158"}
+{"id": "q075", "type": "incident", "question": "How long was notify-gateway down when the problem was disk exhaustion from unrotated debug logs?", "answer": "13 minutes", "doc_id": "doc-00807"}
+{"id": "q076", "type": "feature", "question": "Which feature flag controls Guided Tagging?", "answer": "ff_guided_tagging", "doc_id": "doc-04047"}
+{"id": "q077", "type": "feature", "question": "Which feature flag controls Offline Payouts?", "answer": "ff_offline_payouts", "doc_id": "doc-04027"}
+{"id": "q078", "type": "feature", "question": "Can customers on the Team tier use Offline Routing?", "answer": "Team", "doc_id": "doc-04165"}
+{"id": "q079", "type": "feature", "question": "When was Batch Segments released?", "answer": "Q3 2026", "doc_id": "doc-04050"}
+{"id": "q080", "type": "feature", "question": "Can customers on the Enterprise tier use Live Audit Trail?", "answer": "Enterprise", "doc_id": "doc-04210"}
+{"id": "q081", "type": "feature", "question": "When was Advanced Audit Trail released?", "answer": "Q4 2025", "doc_id": "doc-04149"}
+{"id": "q082", "type": "feature", "question": "Can customers on the Enterprise tier use Guided Templates?", "answer": "Enterprise", "doc_id": "doc-04051"}
+{"id": "q083", "type": "feature", "question": "When was Instant Webhooks released?", "answer": "Q1 2025", "doc_id": "doc-03997"}
+{"id": "q084", "type": "feature", "question": "Which team built Scheduled Payouts?", "answer": "Notifications", "doc_id": "doc-03989"}
+{"id": "q085", "type": "feature", "question": "Can customers on the Enterprise tier use Smart Forecasts?", "answer": "Enterprise", "doc_id": "doc-04223"}
+{"id": "q086", "type": "feature", "question": "Which team built Advanced Templates?", "answer": "Merchant Tools", "doc_id": "doc-04163"}
+{"id": "q087", "type": "feature", "question": "When was Batch Approvals released?", "answer": "Q1 2023", "doc_id": "doc-04139"}
+{"id": "q088", "type": "feature", "question": "When was Offline Approvals released?", "answer": "Q2 2023", "doc_id": "doc-04242"}
+{"id": "q089", "type": "feature", "question": "Which team built Guided Refunds?", "answer": "Identity", "doc_id": "doc-03990"}
+{"id": "q090", "type": "feature", "question": "Can customers on the Team tier use Smart Dashboards?", "answer": "Team", "doc_id": "doc-04018"}
+{"id": "q091", "type": "feature", "question": "Which team built Live Payouts?", "answer": "Observability", "doc_id": "doc-04103"}
+{"id": "q092", "type": "feature", "question": "Can customers on the Free tier use Smart Tagging?", "answer": "Free", "doc_id": "doc-04237"}
+{"id": "q093", "type": "feature", "question": "Can customers on the Enterprise tier use Unified Templates?", "answer": "Enterprise", "doc_id": "doc-04167"}
+{"id": "q094", "type": "feature", "question": "Can customers on the Free tier use Secure Reports?", "answer": "Free", "doc_id": "doc-04059"}
+{"id": "q095", "type": "feature", "question": "Can customers on the Enterprise tier use Live Workspaces?", "answer": "Enterprise", "doc_id": "doc-04061"}
+{"id": "q096", "type": "feature", "question": "Which feature flag controls Bulk Webhooks?", "answer": "ff_bulk_webhooks", "doc_id": "doc-04014"}
+{"id": "q097", "type": "feature", "question": "When was Custom Dashboards released?", "answer": "Q4 2024", "doc_id": "doc-03998"}
+{"id": "q098", "type": "feature", "question": "Which feature flag controls Advanced Forecasts?", "answer": "ff_advanced_forecasts", "doc_id": "doc-03999"}
+{"id": "q099", "type": "feature", "question": "When was Batch Reports released?", "answer": "Q1 2026", "doc_id": "doc-04095"}
+{"id": "q100", "type": "feature", "question": "Which team built Batch Reconciliation?", "answer": "Observability", "doc_id": "doc-04119"}
+{"id": "q101", "type": "feature", "question": "When was Batch Tagging released?", "answer": "Q2 2026", "doc_id": "doc-04074"}
+{"id": "q102", "type": "feature", "question": "When was Shared Alerts released?", "answer": "Q3 2023", "doc_id": "doc-04168"}
+{"id": "q103", "type": "feature", "question": "When was Secure Webhooks released?", "answer": "Q4 2023", "doc_id": "doc-03991"}
+{"id": "q104", "type": "feature", "question": "Which team built Unified Exports?", "answer": "Data Infrastructure", "doc_id": "doc-04245"}
+{"id": "q105", "type": "feature", "question": "Can customers on the Enterprise tier use Auto Approvals?", "answer": "Enterprise", "doc_id": "doc-04219"}
+{"id": "q106", "type": "feature", "question": "Which team built Offline Invoices?", "answer": "Compliance Engineering", "doc_id": "doc-04240"}
+{"id": "q107", "type": "feature", "question": "Which team built Multi Tagging?", "answer": "Developer Experience", "doc_id": "doc-04220"}
+{"id": "q108", "type": "feature", "question": "Can customers on the Enterprise tier use Scheduled Dashboards?", "answer": "Enterprise", "doc_id": "doc-04160"}
+{"id": "q109", "type": "feature", "question": "Which feature flag controls Auto Forecasts?", "answer": "ff_auto_forecasts", "doc_id": "doc-04013"}
+{"id": "q110", "type": "feature", "question": "Which team built Secure Reconciliation?", "answer": "Search Platform", "doc_id": "doc-04183"}
+{"id": "q111", "type": "policy", "question": "How many sick days can Bangalore employees take without a note?", "answer": "12 paid sick days per year without a doctor's note", "doc_id": "doc-04272"}
+{"id": "q112", "type": "policy", "question": "Can employees in Switzerland get conferences paid for, and how much?", "answer": "1000 EUR per year for courses and conferences", "doc_id": "doc-04373"}
+{"id": "q113", "type": "policy", "question": "What's the per-day expense allowance on trips for Portugal staff?", "answer": "a daily allowance of 60 EUR", "doc_id": "doc-04255"}
+{"id": "q114", "type": "policy", "question": "How many days a week can someone in Warsaw work from home?", "answer": "up to 2 remote days per week", "doc_id": "doc-04308"}
+{"id": "q115", "type": "policy", "question": "How many public holidays does the Toronto office observe?", "answer": "14 paid public holidays per year", "doc_id": "doc-04278"}
+{"id": "q116", "type": "policy", "question": "What relocation help is offered for moving to Zurich?", "answer": "a relocation package of 10000 EUR", "doc_id": "doc-04377"}
+{"id": "q117", "type": "policy", "question": "How many bank holidays do we get off in Switzerland?", "answer": "11 paid public holidays per year", "doc_id": "doc-04374"}
+{"id": "q118", "type": "policy", "question": "What can Sao Paulo staff spend on home office gear?", "answer": "a one-time budget of 750 EUR", "doc_id": "doc-04315"}
+{"id": "q119", "type": "policy", "question": "What is the WFH allowance for the Portugal team?", "answer": "up to 2 remote days per week", "doc_id": "doc-04252"}
+{"id": "q120", "type": "policy", "question": "How many days can someone in Japan be ill without a medical certificate?", "answer": "12 paid sick days per year without a doctor's note", "doc_id": "doc-04344"}
+{"id": "q121", "type": "policy", "question": "What's the per-day expense allowance on trips for Kenya staff?", "answer": "a daily allowance of 55 EUR", "doc_id": "doc-04327"}
+{"id": "q122", "type": "policy", "question": "How many public holidays does the Austin office observe?", "answer": "14 paid public holidays per year", "doc_id": "doc-04286"}
+{"id": "q123", "type": "policy", "question": "What training budget do Singapore employees have?", "answer": "2000 EUR per year for courses and conferences", "doc_id": "doc-04301"}
+{"id": "q124", "type": "policy", "question": "How many public holidays does the Krakow office observe?", "answer": "10 paid public holidays per year", "doc_id": "doc-04382"}
+{"id": "q125", "type": "policy", "question": "What training budget do Dublin employees have?", "answer": "2500 EUR per year for courses and conferences", "doc_id": "doc-04293"}
+{"id": "q126", "type": "policy", "question": "What do we pay to help people move to Victoria?", "answer": "a relocation package of 7500 EUR", "doc_id": "doc-04337"}
+{"id": "q127", "type": "policy", "question": "Is there money for a desk and monitor for staff in South Korea?", "answer": "a one-time budget of 1000 EUR", "doc_id": "doc-04363"}
+{"id": "q128", "type": "policy", "question": "What's the per-day expense allowance on trips for the Polish capital staff?", "answer": "a daily allowance of 95 EUR", "doc_id": "doc-04311"}
+{"id": "q129", "type": "policy", "question": "Can employees in Victoria get conferences paid for, and how much?", "answer": "800 EUR per year for courses and conferences", "doc_id": "doc-04333"}
+{"id": "q130", "type": "policy", "question": "What do we pay to help people move to Spain?", "answer": "a relocation package of 7500 EUR", "doc_id": "doc-04353"}
+{"id": "q131", "type": "adr", "question": "Why did we go with Go in ADR-0424?", "answer": "stronger consistency for financial records", "doc_id": "doc-04823"}
+{"id": "q132", "type": "adr", "question": "Why did we go with Redis in ADR-0392?", "answer": "existing in-house expertise", "doc_id": "doc-04791"}
+{"id": "q133", "type": "adr", "question": "What did ADR-0533 decide to use for the rate limiter state?", "answer": "gRPC", "doc_id": "doc-04932"}
+{"id": "q134", "type": "adr", "question": "Why did we go with Vault in ADR-0506?", "answer": "existing in-house expertise", "doc_id": "doc-04905"}
+{"id": "q135", "type": "adr", "question": "Why did we go with PostgreSQL in ADR-0323?", "answer": "first-class support on GCP", "doc_id": "doc-04722"}
+{"id": "q136", "type": "adr", "question": "Why did we go with ClickHouse in ADR-0464?", "answer": "cheaper at our expected volume", "doc_id": "doc-04863"}
+{"id": "q137", "type": "adr", "question": "Which alternative was rejected in ADR-0329?", "answer": "REST", "doc_id": "doc-04728"}
+{"id": "q138", "type": "adr", "question": "Why did we go with Terraform in ADR-0077?", "answer": "cheaper at our expected volume", "doc_id": "doc-04476"}
+{"id": "q139", "type": "adr", "question": "What did ADR-0033 decide to use for the analytics store?", "answer": "PostgreSQL", "doc_id": "doc-04432"}
+{"id": "q140", "type": "adr", "question": "Why did we go with Bazel in ADR-0285?", "answer": "stronger consistency for financial records", "doc_id": "doc-04684"}
+{"id": "q141", "type": "adr", "question": "Which alternative was rejected in ADR-0043?", "answer": "Airflow", "doc_id": "doc-04442"}
+{"id": "q142", "type": "adr", "question": "Which alternative was rejected in ADR-0288?", "answer": "MongoDB", "doc_id": "doc-04687"}
+{"id": "q143", "type": "adr", "question": "Which alternative was rejected in ADR-0585?", "answer": "Pulumi", "doc_id": "doc-04984"}
+{"id": "q144", "type": "adr", "question": "Which alternative was rejected in ADR-0363?", "answer": "RabbitMQ", "doc_id": "doc-04762"}
+{"id": "q145", "type": "adr", "question": "What did ADR-0317 decide to use for the event bus?", "answer": "Bazel", "doc_id": "doc-04716"}
+{"id": "q146", "type": "adr", "question": "Why did we go with PostgreSQL in ADR-0578?", "answer": "first-class support on GCP", "doc_id": "doc-04977"}
+{"id": "q147", "type": "adr", "question": "Which alternative was rejected in ADR-0020?", "answer": "SOPS", "doc_id": "doc-04419"}
+{"id": "q148", "type": "adr", "question": "Why did we go with Vault in ADR-0140?", "answer": "existing in-house expertise", "doc_id": "doc-04539"}
+{"id": "q149", "type": "adr", "question": "Why did we go with Redis in ADR-0415?", "answer": "faster cold starts", "doc_id": "doc-04814"}
+{"id": "q150", "type": "adr", "question": "What did ADR-0466 decide to use for the batch pipeline?", "answer": "Envoy", "doc_id": "doc-04865"}
