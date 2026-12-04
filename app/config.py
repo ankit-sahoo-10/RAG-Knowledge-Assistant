@@ -17,6 +17,9 @@ class Settings:
     chunk_size: int = int(os.environ.get("CHUNK_SIZE", "120"))  # words
     chunk_overlap: int = int(os.environ.get("CHUNK_OVERLAP", "30"))
     top_k: int = int(os.environ.get("TOP_K", "5"))
+    fusion: str = os.environ.get("FUSION", "score")  # "score" or "rrf"
+    fusion_alpha: float = float(os.environ.get("FUSION_ALPHA", "0.5"))  # weight of BM25
+    rerank: str = os.environ.get("RERANK", "coverage")  # "coverage", "gemini" or "none"
 
 
 settings = Settings()

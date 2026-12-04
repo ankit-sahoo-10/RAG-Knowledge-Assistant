@@ -3,7 +3,7 @@ import pytest
 from app.documents import Document, chunk_corpus
 from app.embeddings import HashEmbedder
 from app.knowledge_base import KnowledgeBase
-from app.retrieval import Retriever, reciprocal_rank_fusion
+from app.retrieval import Retriever, reciprocal_rank_fusion, score_fusion
 
 DOCS = [
     Document("doc-1", "Runbook: ledger-sync", "# Runbook: ledger-sync\n\nledger-sync exposes port 8080 and uses Redis.\n"),
@@ -39,3 +39,24 @@ def test_hybrid_reports_ranks_from_both(retriever):
 def test_unknown_mode(retriever):
     with pytest.raises(ValueError):
         retriever.search("x", mode="magic")
+
+
+def test_score_fusion_prefers_items_strong_in_both_lists():
+    scored = {"bm25": [("x", 10.0), ("y", 9.0), ("z", 1.0)],
+              "dense": [("z", 0.90), ("y", 0.85), ("x", 0.30)]}
+    fused = score_fusion(scored, alpha=0.5)
+    assert fused[0][0] == "y"
+    assert fused[0][2] == {"bm25": 2, "dense": 2}
+
+
+def test_score_fusion_alpha_moves_weight_between_lists():
+    scored = {"bm25": [("x", 10.0), ("z", 1.0)], "dense": [("z", 0.9), ("x", 0.3)]}
+    assert score_fusion(scored, alpha=0.9)[0][0] == "x"
+    assert score_fusion(scored, alpha=0.1)[0][0] == "z"
+
+
+@pytest.mark.parametrize("fusion", ["rrf", "score"])
+def test_both_fusions_work_end_to_end(retriever, fusion):
+    retriever.fusion = fusion
+    assert retriever.search("billing-api port", k=1)[0].doc_id == "doc-2"
+    retriever.fusion = "score"
