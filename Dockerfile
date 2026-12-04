@@ -2,6 +2,8 @@ FROM python:3.13-slim
 
 WORKDIR /srv
 ENV PYTHONUNBUFFERED=1 \
+    OPENBLAS_NUM_THREADS=1 \
+    OMP_NUM_THREADS=1 \
     HOME=/srv \
     CORPUS_DIR=/srv/data/corpus \
     INDEX_DIR=/srv/data/index
