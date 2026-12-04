@@ -12,6 +12,7 @@ import argparse
 import json
 import random
 import re
+import time
 from pathlib import Path
 
 from app.config import settings
@@ -84,6 +85,8 @@ def main():
     parser.add_argument("--n", type=int, default=15, help="answerable questions to sample")
     parser.add_argument("--seed", type=int, default=3)
     parser.add_argument("--out", default="eval/results/answers.jsonl")
+    parser.add_argument("--delay", type=float, default=0.0,
+                        help="seconds between calls (the free tier allows 15 per minute)")
     args = parser.parse_args()
 
     questions = [json.loads(line) for line in open(args.questions)]
@@ -104,6 +107,8 @@ def main():
         for q in sample:
             if q["id"] in done:
                 continue
+            if args.delay:
+                time.sleep(args.delay)
             try:
                 row = run_one(pipeline, q)
             except LLMUnavailable as exc:
