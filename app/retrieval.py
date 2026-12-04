@@ -20,7 +20,7 @@ def reciprocal_rank_fusion(rankings, k=60, weights=None):
         for rank, item in enumerate(ids, start=1):
             scores[item] = scores.get(item, 0.0) + w / (k + rank)
             ranks.setdefault(item, {})[name] = rank
-    ordered = sorted(scores, key=lambda i: scores[i], reverse=True)
+    ordered = sorted(scores, key=lambda i: (-scores[i], i))
     return [(i, scores[i], ranks[i]) for i in ordered]
 
 
@@ -43,7 +43,7 @@ def score_fusion(scored, alpha=0.5):
     for name, items in scored.items():
         for rank, (item, _) in enumerate(items, start=1):
             ranks.setdefault(item, {})[name] = rank
-    ordered = sorted(scores, key=lambda i: scores[i], reverse=True)
+    ordered = sorted(scores, key=lambda i: (-scores[i], i))
     return [(i, scores[i], ranks[i]) for i in ordered]
 
 

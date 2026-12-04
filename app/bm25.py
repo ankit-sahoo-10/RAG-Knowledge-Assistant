@@ -52,7 +52,7 @@ class BM25Index:
     def search(self, query, k=10):
         """Return [(id, score)] sorted by score, best first."""
         scores = defaultdict(float)
-        for term in set(tokenize(query)):
+        for term in sorted(set(tokenize(query))):
             postings = self.postings.get(term)
             if not postings:
                 continue
@@ -60,7 +60,8 @@ class BM25Index:
             for idx, tf in postings:
                 norm = self.k1 * (1 - self.b + self.b * self.lengths[idx] / self.avg_len)
                 scores[idx] += idf * tf * (self.k1 + 1) / (tf + norm)
-        best = sorted(scores.items(), key=lambda kv: kv[1], reverse=True)[:k]
+        # ties are broken by position so results never depend on hash order
+        best = sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))[:k]
         return [(self.ids[idx], score) for idx, score in best]
 
     def save(self, path):

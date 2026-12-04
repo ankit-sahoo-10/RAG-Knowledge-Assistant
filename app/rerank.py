@@ -19,6 +19,7 @@ class CoverageReranker:
         self.kb, self.weight, self.title_weight = kb, weight, title_weight
 
     def _coverage(self, terms, tokens):
+        terms = sorted(terms)  # fixed summation order keeps scores reproducible
         total = sum(self.kb.bm25.idf(t) for t in terms) or 1.0
         return sum(self.kb.bm25.idf(t) for t in terms if t in tokens) / total
 
@@ -34,7 +35,7 @@ class CoverageReranker:
             hit.score = (hit.score / top
                          + self.weight * self._coverage(terms, body)
                          + self.title_weight * self._coverage(terms, title))
-        return sorted(hits, key=lambda h: h.score, reverse=True)[:k]
+        return sorted(hits, key=lambda h: (-h.score, h.chunk_id))[:k]
 
 
 class GeminiReranker:
