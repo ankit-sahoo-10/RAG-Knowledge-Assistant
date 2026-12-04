@@ -84,3 +84,14 @@ def test_cache_key_separates_models(tmp_path):
     CachedEmbedder(inner, tmp_path / "c.jsonl", "model-a").embed_documents(["x"])
     CachedEmbedder(inner, tmp_path / "c.jsonl", "model-b").embed_documents(["x"])
     assert inner.seen == ["x", "x"]
+
+
+def test_retry_after_reads_retry_info():
+    from google.genai import errors
+
+    from app.embeddings import retry_after
+
+    exc = errors.APIError(429, {"error": {"message": "quota", "status": "RESOURCE_EXHAUSTED", "details": [
+        {"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": "27s"}]}})
+    assert retry_after(exc) == 28.0
+    assert retry_after(errors.APIError(429, {"error": {"message": "x"}})) is None

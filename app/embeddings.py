@@ -39,12 +39,25 @@ class HashEmbedder:
         return self._embed(text)
 
 
+def retry_after(exc):
+    """Seconds the API asked us to wait (RetryInfo.retryDelay like "27s"), if any."""
+    details = exc.details.get("error", {}).get("details", []) if isinstance(exc.details, dict) else []
+    for item in details:
+        delay = str(item.get("retryDelay", ""))
+        if delay.endswith("s"):
+            try:
+                return float(delay[:-1]) + 1.0
+            except ValueError:
+                pass
+    return None
+
+
 class GeminiEmbedder:
     """Embeddings from the Gemini API, batched and retried on rate limits."""
 
     BATCH = 100  # the API accepts up to 100 texts per request
 
-    def __init__(self, api_key, model="gemini-embedding-001", dim=768, client=None, max_retries=6,
+    def __init__(self, api_key, model="gemini-embedding-001", dim=768, client=None, max_retries=12,
                  sleep=None):
         import time
 
@@ -67,7 +80,7 @@ class GeminiEmbedder:
             except errors.APIError as exc:
                 if exc.code not in (429, 500, 503) or attempt == self.max_retries:
                     raise
-                self.sleep(delay)
+                self.sleep(retry_after(exc) or delay)
                 delay = min(delay * 2, 60.0)
 
     def embed_documents(self, texts, progress=None):
@@ -95,6 +108,8 @@ class CachedEmbedder:
     by a hash of the model name and the text, so re-indexing an unchanged
     corpus costs no API calls."""
 
+    SAVE_EVERY = 100
+
     def __init__(self, inner, path, key=""):
         import json
         import os
@@ -115,17 +130,19 @@ class CachedEmbedder:
 
         keys = [self._key(t) for t in texts]
         missing = [i for i, k in enumerate(keys) if k not in self.cache]
-        if missing:
-            def inner_progress(done, total):
-                if progress:
-                    progress(len(texts) - total + done, len(texts))
-
-            vectors = self.inner.embed_documents([texts[i] for i in missing], progress=inner_progress)
+        done = len(texts) - len(missing)
+        # embed and save in slices so an interrupted run keeps what it paid for
+        for start in range(0, len(missing), self.SAVE_EVERY):
+            part = missing[start:start + self.SAVE_EVERY]
+            vectors = self.inner.embed_documents([texts[i] for i in part])
             with open(self.path, "a") as f:
-                for i, vec in zip(missing, vectors):
+                for i, vec in zip(part, vectors):
                     self.cache[keys[i]] = vec
                     f.write(json.dumps({"k": keys[i], "v": vec}) + "\n")
-        elif progress:
+            done += len(part)
+            if progress:
+                progress(done, len(texts))
+        if progress and not missing:
             progress(len(texts), len(texts))
         return [self.cache[k] for k in keys]
 
