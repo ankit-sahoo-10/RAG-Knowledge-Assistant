@@ -78,3 +78,10 @@ def test_ask_reports_llm_outage(ctx):
     resp = client.post("/ask", json={"question": "anything"})
     models.fail = False
     assert resp.status_code == 503
+
+
+def test_metrics_endpoint_tracks_requests(ctx):
+    client, _ = ctx
+    client.get("/health")
+    snap = client.get("/metrics").json()
+    assert snap["/health"]["requests"] >= 1 and snap["/health"]["p50_ms"] is not None

@@ -1,9 +1,10 @@
 """HTTP API for the knowledge assistant."""
 
 import logging
+import time
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
@@ -11,9 +12,11 @@ from app.answer import GeminiAnswerer
 from app.config import settings
 from app.embeddings import QueryCache, make_embedder
 from app.knowledge_base import KnowledgeBase
+from app.metrics import Metrics
 from app.pipeline import LLMUnavailable, RAGPipeline
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
+log = logging.getLogger("rag.http")
 
 
 def build_pipeline():
@@ -38,6 +41,21 @@ async def lifespan(app):
 
 
 app = FastAPI(title="RAG Knowledge Assistant", lifespan=lifespan)
+metrics = Metrics()
+
+
+@app.middleware("http")
+async def timing(request: Request, call_next):
+    start = time.perf_counter()
+    status = 500
+    try:
+        response = await call_next(request)
+        status = response.status_code
+        return response
+    finally:
+        ms = round(1000 * (time.perf_counter() - start), 1)
+        metrics.record(request.url.path, ms, status)
+        log.info("%s %s %d %.1fms", request.method, request.url.path, status, ms)
 
 
 class SearchRequest(BaseModel):
@@ -69,6 +87,11 @@ def health():
     p = app.state.pipeline
     return {"status": "ok" if p.kb.ready else "no_index", "chunks": len(p.kb.chunks),
             "llm": p.answerer is not None}
+
+
+@app.get("/metrics")
+def get_metrics():
+    return metrics.snapshot()
 
 
 @app.post("/search")
