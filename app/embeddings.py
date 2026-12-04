@@ -173,3 +173,33 @@ class CachedEmbedder:
 
     def embed_query(self, text):
         return self.inner.embed_query(text)
+
+
+class QueryCache:
+    """LRU cache in front of an embedder's embed_query; repeated questions skip the model."""
+
+    def __init__(self, inner, size=2048):
+        from collections import OrderedDict
+        from threading import Lock
+
+        self.inner, self.size = inner, size
+        self.items, self.lock = OrderedDict(), Lock()
+        self.hits = self.misses = 0
+
+    def embed_query(self, text):
+        key = " ".join(text.lower().split())
+        with self.lock:
+            if key in self.items:
+                self.items.move_to_end(key)
+                self.hits += 1
+                return self.items[key]
+            self.misses += 1
+        vec = self.inner.embed_query(text)
+        with self.lock:
+            self.items[key] = vec
+            if len(self.items) > self.size:
+                self.items.popitem(last=False)
+        return vec
+
+    def embed_documents(self, texts, progress=None):
+        return self.inner.embed_documents(texts, progress=progress)

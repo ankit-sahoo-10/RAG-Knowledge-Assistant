@@ -95,3 +95,23 @@ def test_retry_after_reads_retry_info():
         {"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": "27s"}]}})
     assert retry_after(exc) == 28.0
     assert retry_after(errors.APIError(429, {"error": {"message": "x"}})) is None
+
+
+def test_query_cache_reuses_vectors_and_evicts_oldest():
+    from app.embeddings import QueryCache
+
+    class Inner:
+        calls = 0
+
+        def embed_query(self, text):
+            Inner.calls += 1
+            return [float(len(text))]
+
+    cache = QueryCache(Inner(), size=2)
+    cache.embed_query("Port of X?")
+    cache.embed_query("port   of x?")  # same after normalizing case and spaces
+    assert Inner.calls == 1 and cache.hits == 1
+    cache.embed_query("b")
+    cache.embed_query("c")  # evicts "port of x?"
+    cache.embed_query("port of x?")
+    assert Inner.calls == 4

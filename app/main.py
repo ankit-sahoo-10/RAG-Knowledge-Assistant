@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 
 from app.answer import GeminiAnswerer
 from app.config import settings
-from app.embeddings import make_embedder
+from app.embeddings import QueryCache, make_embedder
 from app.knowledge_base import KnowledgeBase
 from app.pipeline import LLMUnavailable, RAGPipeline
 
@@ -24,7 +24,10 @@ def build_pipeline():
 
         client = genai.Client(api_key=settings.gemini_api_key)
         answerer = GeminiAnswerer(client, settings.gemini_model)
-    return RAGPipeline(kb, make_embedder(settings), answerer, settings, client)
+    embedder = QueryCache(make_embedder(settings))
+    if kb.ready:
+        embedder.embed_query("warm up")  # load the model now, not on the first request
+    return RAGPipeline(kb, embedder, answerer, settings, client)
 
 
 @asynccontextmanager
