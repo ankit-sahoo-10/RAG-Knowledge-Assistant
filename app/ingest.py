@@ -32,7 +32,8 @@ def main():
         print(f"\rembedded {done}/{total}", end="", flush=True)
 
     os.makedirs(args.index, exist_ok=True)
-    cache_key = f"{settings.embedder}:{settings.embed_model}:{settings.embed_dim}"
+    cache_key = (f"gemini:{settings.embed_model}:{settings.embed_dim}" if settings.embedder == "gemini"
+                 else settings.embedder)
     embedder = CachedEmbedder(make_embedder(settings), os.path.join(args.index, "embeddings.jsonl"), cache_key)
     KnowledgeBase(args.index).build(chunks, embedder, progress=progress)
     print(f"\nindex written to {args.index} in {time.time() - start:.1f}s")

@@ -1,7 +1,9 @@
 """Text embedders.
 
-`GeminiEmbedder` is used for real indexing. `HashEmbedder` needs no network
-and is used in tests and for quick local runs.
+`LocalEmbedder` (all-MiniLM-L6-v2 through ONNX, bundled with ChromaDB) is the
+default: it runs on CPU and has no quota. `GeminiEmbedder` uses the Gemini
+embedding API, which suits a paid key (the free tier allows 1,000 texts per
+day). `HashEmbedder` needs nothing and is used in tests.
 """
 
 import hashlib
@@ -95,9 +97,32 @@ class GeminiEmbedder:
         return self._call([text], "RETRIEVAL_QUERY")[0]
 
 
+class LocalEmbedder:
+    """all-MiniLM-L6-v2 (384 dims) run locally with onnxruntime."""
+
+    def __init__(self, batch=256):
+        from chromadb.utils.embedding_functions import ONNXMiniLM_L6_V2
+
+        self.model = ONNXMiniLM_L6_V2()
+        self.batch = batch
+
+    def embed_documents(self, texts, progress=None):
+        out = []
+        for start in range(0, len(texts), self.batch):
+            out.extend(normalize([float(x) for x in v]) for v in self.model(texts[start:start + self.batch]))
+            if progress:
+                progress(len(out), len(texts))
+        return out
+
+    def embed_query(self, text):
+        return self.embed_documents([text])[0]
+
+
 def make_embedder(settings):
     if settings.embedder == "hash":
         return HashEmbedder()
+    if settings.embedder == "local":
+        return LocalEmbedder()
     if not settings.gemini_api_key:
         raise RuntimeError("GEMINI_API_KEY is not set (or use EMBEDDER=hash for offline runs)")
     return GeminiEmbedder(settings.gemini_api_key, settings.embed_model, settings.embed_dim)
