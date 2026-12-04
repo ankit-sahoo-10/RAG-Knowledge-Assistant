@@ -145,11 +145,11 @@ class LocalEmbedder:
         return normalize([float(x) for x in self.query_model([text])[0]])
 
 
-def make_embedder(settings):
+def make_embedder(settings, indexing=False):
     if settings.embedder == "hash":
         return HashEmbedder()
     if settings.embedder == "local":
-        return LocalEmbedder(threads=settings.embed_threads)
+        return LocalEmbedder(threads=0 if indexing else settings.embed_threads)
     if not settings.gemini_api_key:
         raise RuntimeError("GEMINI_API_KEY is not set (or use EMBEDDER=hash for offline runs)")
     return GeminiEmbedder(settings.gemini_api_key, settings.embed_model, settings.embed_dim)
