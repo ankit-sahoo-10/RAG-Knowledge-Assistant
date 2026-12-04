@@ -1,0 +1,22 @@
+"""Settings read from environment variables."""
+
+import os
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Settings:
+    gemini_api_key: str = os.environ.get("GEMINI_API_KEY", "")
+    gemini_model: str = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
+    embed_model: str = os.environ.get("EMBED_MODEL", "gemini-embedding-001")
+    embed_dim: int = int(os.environ.get("EMBED_DIM", "768"))
+    # "gemini" for real embeddings, "hash" for an offline embedder used in tests
+    embedder: str = os.environ.get("EMBEDDER", "gemini")
+    corpus_dir: str = os.environ.get("CORPUS_DIR", "data/corpus")
+    index_dir: str = os.environ.get("INDEX_DIR", "data/index")
+    chunk_size: int = int(os.environ.get("CHUNK_SIZE", "120"))  # words
+    chunk_overlap: int = int(os.environ.get("CHUNK_OVERLAP", "30"))
+    top_k: int = int(os.environ.get("TOP_K", "5"))
+
+
+settings = Settings()
