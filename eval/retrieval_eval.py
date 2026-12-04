@@ -73,10 +73,11 @@ def main():
     args = parser.parse_args()
 
     questions = [json.loads(line) for line in open(args.questions)]
-    kb = KnowledgeBase(settings.index_dir).load()
+    kb = KnowledgeBase(settings.index_dir, settings.dense_search).load()
     if not kb.ready:
         raise SystemExit("index not found; run python -m app.ingest first")
     embedder = make_embedder(settings)
+    kb.vectors.search(embedder.embed_query("warm up"), 1)  # keep one-time loading out of the timings
 
     results = []
     for name in args.configs:

@@ -10,8 +10,9 @@ from app.vector_store import VectorStore
 
 
 class KnowledgeBase:
-    def __init__(self, index_dir):
+    def __init__(self, index_dir, dense_search="exact"):
         self.dir = Path(index_dir)
+        self.dense_search = dense_search
         self.chunks = {}
         self.bm25 = BM25Index()
         self.vectors = None
@@ -26,7 +27,7 @@ class KnowledgeBase:
         rows = json.loads((self.dir / "chunks.json").read_text())
         self.chunks = {r["id"]: Chunk(**r) for r in rows}
         self.bm25 = BM25Index.load(self.dir / "bm25.json")
-        self.vectors = VectorStore(str(self.dir / "chroma"))
+        self.vectors = VectorStore(str(self.dir / "chroma"), search=self.dense_search)
         return self
 
     def build(self, chunks, embedder, progress=None):
@@ -37,7 +38,7 @@ class KnowledgeBase:
         self.bm25.save(self.dir / "bm25.json")
 
         vectors = embedder.embed_documents(texts, progress=progress)
-        self.vectors = VectorStore(str(self.dir / "chroma"))
+        self.vectors = VectorStore(str(self.dir / "chroma"), search=self.dense_search)
         self.vectors.reset()
         self.vectors.add(chunks, vectors)
 

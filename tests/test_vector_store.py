@@ -28,3 +28,23 @@ def test_empty_store_returns_nothing():
     s = store()
     s.reset()
     assert s.search([1.0, 0.0]) == []
+
+
+def test_exact_and_hnsw_agree_on_a_small_store():
+    import random
+
+    rng = random.Random(1)
+    vecs = []
+    for _ in range(200):
+        v = [rng.gauss(0, 1) for _ in range(16)]
+        n = sum(x * x for x in v) ** 0.5
+        vecs.append([x / n for x in v])
+    s = store()
+    s.reset()
+    s.add([chunk(f"d{i}#0") for i in range(200)], vecs)
+    q = vecs[17]
+    s.search_mode = "exact"
+    exact = s.search(q, k=5)
+    assert exact[0][0] == "d17#0" and abs(exact[0][1] - 1.0) < 1e-5
+    s.search_mode = "hnsw"
+    assert s.search(q, k=1)[0][0] == "d17#0"

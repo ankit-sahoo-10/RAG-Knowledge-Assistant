@@ -20,7 +20,7 @@ log = logging.getLogger("rag.http")
 
 
 def build_pipeline():
-    kb = KnowledgeBase(settings.index_dir).load()
+    kb = KnowledgeBase(settings.index_dir, settings.dense_search).load()
     client = answerer = None
     if settings.gemini_api_key:
         from google import genai
@@ -28,9 +28,10 @@ def build_pipeline():
         client = genai.Client(api_key=settings.gemini_api_key)
         answerer = GeminiAnswerer(client, settings.gemini_model)
     embedder = QueryCache(make_embedder(settings))
+    pipeline = RAGPipeline(kb, embedder, answerer, settings, client)
     if kb.ready:
-        embedder.embed_query("warm up")  # load the model now, not on the first request
-    return RAGPipeline(kb, embedder, answerer, settings, client)
+        pipeline.search("warm up")  # load the model and vectors now, not on the first request
+    return pipeline
 
 
 @asynccontextmanager
